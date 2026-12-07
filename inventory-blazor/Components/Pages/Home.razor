@@ -1,0 +1,101 @@
+@* 商品一覧のページ。「/」を開くと表示される *@
+@page "/"
+
+@* 対話モードの指定。
+   これを忘れると画面は表示されるが、削除ボタンを押しても何も起きない *@
+@rendermode InteractiveServer
+
+@* Program.cs で登録した部品を受け取る。「@inject 型の名前 使うときの名前」と書く *@
+@inject ProductStore ProductStore
+@inject IJSRuntime JavaScriptRuntime
+
+<PageTitle>商品一覧 - 在庫管理</PageTitle>
+
+<h2>商品一覧</h2>
+
+<a href="/create">新しい商品を登録する</a>
+
+@if (products.Count == 0)
+{
+    @* 空の表だけが出ると故障に見えるので、文章で知らせる *@
+    <p>商品がありません。</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>商品名</th>
+                <th>カテゴリ</th>
+                <th>在庫数</th>
+                <th>単価</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in products)
+            {
+                @* @key は、どの行がどの商品かを Blazor に伝える目印。
+                   削除したとき、正しい行だけを画面から消せるようになる *@
+                <tr @key="product.Id">
+                    <td class="number">@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Category</td>
+                    <td class="number">@product.Stock</td>
+                    <td class="number">@(product.Price)円</td>
+                    <td>
+                        @* 編集したい商品の番号をURLに入れて渡す（例：/edit/1） *@
+                        <a href="/edit/@product.Id">編集</a>
+
+                        @* 「() =>」を付けるのは、押されたときに実行するため。
+                           JS の onclick = () => deleteProduct(product) と同じ考え方 *@
+                        <button type="button" @onclick="() => DeleteProductAsync(product)">削除</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    // 画面に表示する商品の一覧
+    private List<Product> products = new();
+
+    // ページが作られるときに、Blazor が自動で呼び出すメソッド。
+    // 最初の表示を速くするため、Blazor は「先に見せるHTML作り」と
+    // 「操作できる画面作り」で、このメソッドを2回呼ぶことがある。
+    // ここでは読み取りしかしていないので、2回呼ばれても問題ない
+    protected override void OnInitialized()
+    {
+        LoadProducts();
+    }
+
+    private void LoadProducts()
+    {
+        products = ProductStore.GetAll();
+    }
+
+    // async / await の意味は JS と同じで、「終わるまで待つ」ための書き方。
+    // Task は JS の Promise に当たる
+    private async Task DeleteProductAsync(Product productToDelete)
+    {
+        // 削除は元に戻せないので、先に確認する。
+        // 確認画面はブラウザの機能なので、JavaScript の confirm を呼び出している。
+        // <bool> は「true か false が返ってくる」という意味
+        var isConfirmed = await JavaScriptRuntime.InvokeAsync<bool>(
+            "confirm",
+            $"「{productToDelete.Name}」を削除しますか？");
+
+        if (!isConfirmed)
+        {
+            return;
+        }
+
+        ProductStore.Delete(productToDelete.Id);
+
+        // 手元の一覧は削除前のコピーなので、取り直す。
+        // クリック処理が終わると、Blazor が画面を自動で描き直してくれる
+        LoadProducts();
+    }
+}

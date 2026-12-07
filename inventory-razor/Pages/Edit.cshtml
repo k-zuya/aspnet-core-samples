@@ -1,0 +1,40 @@
+@page "{id:int}"
+@model EditModel
+@* "{id:int}" は、URL の末尾で整数の商品番号を受け取る指定。例：/Edit/1 *@
+@{
+    ViewData["Title"] = "商品編集";
+}
+
+<h1>商品編集</h1>
+
+@* 送信先は今の URL（例：/Edit/1）なので、どの商品の編集かは URL から分かる。 *@
+@* そのため、番号を送るための隠し項目は用意していない。 *@
+<form method="post">
+    @* asp-for によって、OnGet で読み込んだ今の値が最初から入力欄に入る。 *@
+    <div class="form-row">
+        <label asp-for="Product.Name"></label>
+        <input asp-for="Product.Name" />
+        <span asp-validation-for="Product.Name" class="error"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Product.Category"></label>
+        <input asp-for="Product.Category" />
+        <span asp-validation-for="Product.Category" class="error"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Product.Stock"></label>
+        <input asp-for="Product.Stock" min="0" />
+        <span asp-validation-for="Product.Stock" class="error"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Product.Price"></label>
+        <input asp-for="Product.Price" min="0" />
+        <span asp-validation-for="Product.Price" class="error"></span>
+    </div>
+
+    <button type="submit">更新する</button>
+    <a asp-page="/Index">一覧に戻る</a>
+</form>

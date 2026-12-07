@@ -1,0 +1,32 @@
+@* 全画面に共通する外枠です。
+   同じHTMLを各画面に書かずに済むよう、ここにまとめています。 *@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    @* 各画面で ViewData["Title"] に入れた文字が表示されます。 *@
+    <title>@ViewData["Title"] - 在庫管理</title>
+
+    @* ファイル数を減らすため、CSSはここに直接書いています。
+       大きなアプリでは、別のCSSファイルに分けるのが一般的です。 *@
+    <style>
+        body { max-width: 800px; margin: 24px auto; padding: 0 16px; font-family: sans-serif; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px; border: 1px solid #cccccc; text-align: left; }
+        .form-row { margin-bottom: 16px; }
+        .form-row label { display: block; margin-bottom: 4px; }
+        .error-message { color: #cc0000; }
+
+        /* フォームは通常改行されるため、編集リンクの横に並ぶようにします */
+        .delete-form { display: inline; margin-left: 8px; }
+    </style>
+</head>
+<body>
+    <main>
+        @* この位置に、Index・Create・Edit など各画面の内容が入ります。 *@
+        @RenderBody()
+    </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+@page
+@model IndexModel
+@* @page は「このファイルは画面である」という印。必ず先頭に書く。 *@
+@* @model で、組になる Index.cshtml.cs のクラスを指定する。中身は Model.○○ で使える。 *@
+@{
+    // ブラウザのタブに出すタイトル。_Layout.cshtml で受け取って表示する。
+    ViewData["Title"] = "商品一覧";
+}
+
+<h1>商品一覧</h1>
+
+@* asp-page にページ名を書くと、正しい URL の href を自動で作ってくれる。 *@
+<p><a asp-page="/Create">新しい商品を登録する</a></p>
+
+@if (Model.Products.Count == 0)
+{
+    @* 空の表だけだと故障に見えるので、0件であることを文章で伝える。 *@
+    <p>商品が登録されていません。</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>番号</th>
+                <th>商品名</th>
+                <th>カテゴリ</th>
+                <th>在庫数</th>
+                <th>単価</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @* 商品の件数分だけ、表の行を繰り返し作る。 *@
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    @* @ で出力した文字は自動で無害化されるので、入力にタグが混ざっていても実行されない。 *@
+                    <td>@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Category</td>
+                    <td class="number">@product.Stock</td>
+                    @* "N0" は、3桁ごとに区切り、小数なしで表示する指定。 *@
+                    <td class="number">@(product.Price.ToString("N0")) 円</td>
+                    <td>
+                        @* asp-route-id の値が URL に入り、/Edit/1 のようなリンクになる。 *@
+                        <a asp-page="/Edit" asp-route-id="@product.Id">編集</a>
+
+                        @* 削除をリンクにしないのは、リンクを開いただけでデータが消える事故を防ぐため。 *@
+                        @* asp-page-handler="Delete" で、OnPostDelete メソッドが呼ばれる。 *@
+                        @* confirm で「キャンセル」を選ぶと false が返り、送信が中止される。 *@
+                        <form method="post"
+                              class="delete-form"
+                              asp-page-handler="Delete"
+                              asp-route-id="@product.Id"
+                              onsubmit="return confirm('この商品を削除しますか？');">
+                            <button type="submit">削除</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,23 @@
+@* ここに書いた using は、Components フォルダー内の全 .razor で有効になる。
+   各ページに同じ using を何度も書かずに済ませるためのファイル *@
+
+@* EditForm や InputText などのフォーム部品 *@
+@using Microsoft.AspNetCore.Components.Forms
+
+@* Router や RouteView などのページ切り替え部品 *@
+@using Microsoft.AspNetCore.Components.Routing
+
+@* PageTitle や、クリックなどのイベント *@
+@using Microsoft.AspNetCore.Components.Web
+
+@* 「@rendermode InteractiveServer」と短く書けるようにする *@
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+@* C# から JavaScript を呼び出す機能（削除の確認で使う） *@
+@using Microsoft.JSInterop
+
+@* このアプリで作ったもの *@
+@using InventoryBlazor.Components
+@using InventoryBlazor.Components.Layout
+@using InventoryBlazor.Data
+@using InventoryBlazor.Models

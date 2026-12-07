@@ -1,0 +1,85 @@
+@* 「/edit/2」のようなURLで表示します。{Id:int} には整数だけが入ります。 *@
+@page "/edit/{Id:int}"
+@inject ProductStore ProductStore
+@inject NavigationManager NavigationManager
+
+<PageTitle>商品編集</PageTitle>
+
+<h1>商品編集</h1>
+
+@* 存在しない Id がURLに指定されることもあるので、null かどうかを先に確認します。 *@
+@if (editingProduct is null)
+{
+    <p>指定された商品が見つかりません。</p>
+    <p><a href="">一覧へ戻る</a></p>
+}
+else
+{
+    <EditForm Model="editingProduct" OnValidSubmit="SaveProduct">
+        @* 登録画面と同じく、Product.cs のルールで入力をチェックします。 *@
+        <DataAnnotationsValidator />
+
+        @* Id は商品を区別する番号なので、入力欄にせず表示だけにします。 *@
+        <p>ID：@editingProduct.Id</p>
+
+        <div class="form-field">
+            <label for="name">商品名</label>
+            <InputText id="name" @bind-Value="editingProduct.Name" />
+            <ValidationMessage For="() => editingProduct.Name" />
+        </div>
+
+        <div class="form-field">
+            <label for="category">カテゴリ</label>
+            <InputText id="category" @bind-Value="editingProduct.Category" />
+            <ValidationMessage For="() => editingProduct.Category" />
+        </div>
+
+        <div class="form-field">
+            <label for="stock">在庫数</label>
+            <InputNumber id="stock" @bind-Value="editingProduct.Stock" ParsingErrorMessage="在庫数は整数で入力してください。" />
+            <ValidationMessage For="() => editingProduct.Stock" />
+        </div>
+
+        <div class="form-field">
+            <label for="price">単価（円）</label>
+            <InputNumber id="price" @bind-Value="editingProduct.Price" ParsingErrorMessage="単価は整数で入力してください。" />
+            <ValidationMessage For="() => editingProduct.Price" />
+        </div>
+
+        <button type="submit">更新する</button>
+        @* 編集しているのはコピーなので、保存せずに戻れば変更は反映されません。 *@
+        <a href="">キャンセル</a>
+    </EditForm>
+}
+
+@code {
+    // URLの {Id:int} の値が、自動でここに入ります。
+    // [Parameter] は「外から値を受け取る」という目印です。
+    [Parameter]
+    public int Id { get; set; }
+
+    // 編集中の商品です。見つからない場合は null になります。
+    private Product? editingProduct;
+
+    // URLの値を受け取った後に、Blazor が自動で呼び出します。
+    // OnInitialized と違い、/edit/1 から /edit/2 へ移動したときにも呼ばれるため、
+    // 常に正しい商品を読み込めます。
+    protected override void OnParametersSet()
+    {
+        editingProduct = ProductStore.FindById(Id);
+    }
+
+    // 入力チェックに合格した後で呼ばれます。
+    private void SaveProduct()
+    {
+        // フォームが出ている間は null になりませんが、C# に安全だと伝えるために確認します。
+        if (editingProduct is null)
+        {
+            return;
+        }
+
+        // ここで初めて、編集した内容を保管中のデータに反映します。
+        ProductStore.Update(editingProduct);
+        NavigationManager.NavigateTo("");
+    }
+}

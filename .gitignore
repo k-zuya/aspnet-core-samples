@@ -1,0 +1,21 @@
+# .NET のビルド成果物
+bin/
+obj/
+out/
+
+# Visual Studio 関連
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider 関連
+.idea/
+
+# ビルドログ等
+*.log
+
+# OS のファイル
+.DS_Store
+Thumbs.db

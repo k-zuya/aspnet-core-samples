@@ -1,0 +1,16 @@
+<!-- Sdk に Microsoft.NET.Sdk.Web を指定すると、Webアプリに必要な部品が自動でそろう。
+     そのため、追加のパッケージ（npm でいう dependencies）は1つも要らない -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- .NET 8 向けに作る、という指定 -->
+    <TargetFramework>net8.0</TargetFramework>
+
+    <!-- null（値なし）になりうる場所を、ビルド時に警告してもらう設定 -->
+    <Nullable>enable</Nullable>
+
+    <!-- System など、よく使う using を自動で読み込む設定 -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

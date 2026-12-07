@@ -1,0 +1,19 @@
+@* Router は、URLに合うページを探して表示する部品です。 *@
+<Router AppAssembly="@typeof(App).Assembly">
+    @* URLに合うページが見つかった場合 *@
+    <Found Context="routeData">
+        @* DefaultLayout を指定し、全ページに共通の枠（MainLayout）を付けます。 *@
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        @* ページ移動後に見出しへフォーカスを移し、画面読み上げソフトに移動を伝えます。 *@
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+
+    @* URLに合うページが見つからなかった場合 *@
+    <NotFound>
+        <PageTitle>ページが見つかりません</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <h1>ページが見つかりません</h1>
+            <p><a href="">一覧へ戻る</a></p>
+        </LayoutView>
+    </NotFound>
+</Router>

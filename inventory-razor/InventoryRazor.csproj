@@ -1,0 +1,18 @@
+<!-- Sdk に Web 用を指定すると、ASP.NET Core に必要な部品がまとめて使えるようになる -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- .NET 8 で動かすことを指定する -->
+    <TargetFramework>net8.0</TargetFramework>
+
+    <!-- null（値がない状態）の扱いミスを、ビルド時に警告してもらう -->
+    <Nullable>enable</Nullable>
+
+    <!-- List などのよく使う using を自動で入れてもらい、各ファイルの using を減らす -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- namespace の先頭に使う名前 -->
+    <RootNamespace>InventoryRazor</RootNamespace>
+  </PropertyGroup>
+
+</Project>

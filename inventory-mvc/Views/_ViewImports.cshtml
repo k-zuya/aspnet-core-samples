@@ -1,0 +1,8 @@
+@* 全画面に共通する読み込み設定です。各画面に同じ記述を繰り返さないために使います。 *@
+
+@* 画面で InventoryMvc.Models.Product を「Product」と短く書けるようにします。 *@
+@using InventoryMvc.Models
+
+@* asp-for や asp-action などの機能（タグヘルパー）を有効にします。
+   これがないと asp- で始まる属性が処理されず、リンクやフォームが動きません。 *@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

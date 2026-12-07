@@ -1,0 +1,35 @@
+@* すべてのページの土台になるHTML。普通のサイトの index.html に当たる *@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    @* リンクの基準になる場所。Blazor がURLを正しく扱うために必要 *@
+    <base href="/" />
+
+    @* ファイル数を減らすため、見た目の指定はここに直接書いている *@
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
+        th { background-color: #f0f0f0; }
+        .number { text-align: right; }
+        .form-row { margin-bottom: 12px; }
+        .form-row label { display: block; margin-bottom: 4px; }
+        /* validation-message は、Blazor が入力エラーの文章に自動で付けるクラス名 */
+        .validation-message, .error-message { color: #cc0000; }
+    </style>
+
+    @* 各ページの PageTitle で指定したタイトルが、ここに入る *@
+    <HeadOutlet />
+</head>
+<body>
+    @* URLに合ったページが、ここに表示される *@
+    <Routes />
+
+    @* ブラウザとサーバーをつなぐ Blazor 標準のスクリプト。
+       これがないとボタンを押しても反応しない。ファイルは自分で用意しなくてよい *@
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

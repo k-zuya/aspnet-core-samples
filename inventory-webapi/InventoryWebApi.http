@@ -1,0 +1,52 @@
+# 動作確認用のファイルです。
+# Visual Studio 2022 や、VS Code の拡張機能「REST Client」で開くと、
+# 各リクエストの上に表示されるボタンから送信できます。
+# 先に dotnet run でアプリを起動しておいてください。
+
+# 接続先を変数にしておくと、ポート番号が変わってもここを直すだけで済みます。
+@baseUrl = http://localhost:5000
+
+### 一覧（200）
+GET {{baseUrl}}/api/products
+
+### 1件取得（200）
+GET {{baseUrl}}/api/products/1
+
+### 存在しない商品の取得（404）
+GET {{baseUrl}}/api/products/999
+
+### 登録（201）。idはサーバーが決めるので送りません
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "ボールペン",
+  "category": "文房具",
+  "stock": 100,
+  "price": 120
+}
+
+### 入力エラーの確認（400）。商品名が空で、在庫数がマイナスです
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "category": "文房具",
+  "stock": -1,
+  "price": 120
+}
+
+### 更新（200）。変更しない項目も含めて全項目を送ります
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "ノート",
+  "category": "文房具",
+  "stock": 45,
+  "price": 180
+}
+
+### 削除（204）。先に「登録」を1回実行し、id=4の商品を作っておいてください
+DELETE {{baseUrl}}/api/products/4

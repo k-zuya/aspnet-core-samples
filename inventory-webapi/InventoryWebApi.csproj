@@ -1,0 +1,16 @@
+<!-- プロジェクトの設定ファイル。JSでいう package.json に近い役割です -->
+<!-- Sdk に "Microsoft.NET.Sdk.Web" を指定すると、Web API に必要な機能が最初から使えます -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- .NET 8 で動かす、という指定 -->
+    <TargetFramework>net8.0</TargetFramework>
+
+    <!-- null（値なし）になりそうな箇所をコンパイラに警告してもらい、実行時エラーを減らします -->
+    <Nullable>enable</Nullable>
+
+    <!-- よく使う using（JSの import に近いもの）を自動で読み込み、記述を減らします -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

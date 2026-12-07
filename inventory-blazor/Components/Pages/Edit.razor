@@ -1,0 +1,104 @@
+@* 商品を編集するページ。
+   {ProductId:int} の部分に商品の番号が入る（例：/edit/1）。
+   :int を付けると、/edit/abc のような数字以外のURLを受け付けなくなる *@
+@page "/edit/{ProductId:int}"
+
+@* 入力や送信を C# で処理するために必要な指定 *@
+@rendermode InteractiveServer
+
+@inject ProductStore ProductStore
+@inject NavigationManager NavigationManager
+
+<PageTitle>商品編集 - 在庫管理</PageTitle>
+
+<h2>商品編集</h2>
+
+@if (editingProduct is null)
+{
+    @* 削除済みの商品や、存在しない番号のURLを開いた場合 *@
+    <p>商品が見つかりませんでした。</p>
+    <a href="/">一覧に戻る</a>
+}
+else
+{
+    @* フォームの仕組みは Create.razor と同じ。
+       違いは、最初から今の値が入っていること *@
+    <EditForm Model="editingProduct" OnValidSubmit="SaveProduct">
+        <DataAnnotationsValidator />
+
+        <div class="form-row">
+            <label for="product-name">商品名</label>
+            <InputText id="product-name" @bind-Value="editingProduct.Name" />
+            <ValidationMessage For="() => editingProduct.Name" />
+        </div>
+
+        <div class="form-row">
+            <label for="product-category">カテゴリ</label>
+            <InputText id="product-category" @bind-Value="editingProduct.Category" />
+            <ValidationMessage For="() => editingProduct.Category" />
+        </div>
+
+        <div class="form-row">
+            <label for="product-stock">在庫数</label>
+            <InputNumber id="product-stock" @bind-Value="editingProduct.Stock"
+                         ParsingErrorMessage="在庫数は整数で入力してください。" />
+            <ValidationMessage For="() => editingProduct.Stock" />
+        </div>
+
+        <div class="form-row">
+            <label for="product-price">単価（円）</label>
+            <InputNumber id="product-price" @bind-Value="editingProduct.Price"
+                         ParsingErrorMessage="単価は整数で入力してください。" />
+            <ValidationMessage For="() => editingProduct.Price" />
+        </div>
+
+        @if (errorMessage != "")
+        {
+            <p class="error-message">@errorMessage</p>
+        }
+
+        <button type="submit">保存</button>
+        <a href="/">一覧に戻る</a>
+    </EditForm>
+}
+
+@code {
+    // URLの {ProductId:int} の値が、自動でここに入る。
+    // [Parameter] を付け、名前をURL側とそろえるのが決まり
+    [Parameter]
+    public int ProductId { get; set; }
+
+    // 編集中の商品。見つからない場合があるので、null を許す「?」を付ける
+    private Product? editingProduct;
+
+    // 保存に失敗したときに表示する文章。空文字なら何も表示しない
+    private string errorMessage = "";
+
+    // ページが作られるときに、編集する商品を読み込む。
+    // 受け取るのはコピーなので、保存せずに戻れば元のデータは変わらない
+    protected override void OnInitialized()
+    {
+        editingProduct = ProductStore.FindById(ProductId);
+    }
+
+    private void SaveProduct()
+    {
+        // フォームは商品があるときしか表示されないが、
+        // null の可能性がないことを C# に伝えるために確認している
+        if (editingProduct is null)
+        {
+            return;
+        }
+
+        var isUpdated = ProductStore.Update(editingProduct);
+
+        if (!isUpdated)
+        {
+            // 編集中に、別の画面で同じ商品が削除された場合
+            errorMessage = "この商品はすでに削除されているため、保存できませんでした。";
+            return;
+        }
+
+        NavigationManager.NavigateTo("/");
+    }
+}

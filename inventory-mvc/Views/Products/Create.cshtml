@@ -1,0 +1,47 @@
+@* この画面では、商品1件分のデータを扱います。 *@
+@model Product
+
+@{
+    ViewData["Title"] = "商品登録";
+}
+
+<h1>商品登録</h1>
+
+@* データを追加する操作なので、method は post にします。
+   CSRF対策用の隠し項目は、ASP.NET Core がフォームに自動で追加します。 *@
+<form asp-action="Create" method="post">
+
+    @* asp-for に項目名を書くと、次のものが自動で設定されます。
+       label … Product.cs の Display で付けた項目名
+       input … name・id・value と、型に合った type
+       asp-validation-for の場所には、その項目の入力エラーが表示されます。 *@
+    <div class="form-row">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" required />
+        <span asp-validation-for="Name" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Category"></label>
+        <input asp-for="Category" required />
+        <span asp-validation-for="Category" class="error-message"></span>
+    </div>
+
+    @* required や min はブラウザ側のチェックで、間違いにすぐ気付けるように付けます。
+       ブラウザ側のチェックは回避できるため、サーバー側でも必ず確認しています。 *@
+    <div class="form-row">
+        <label asp-for="Stock"></label>
+        <input asp-for="Stock" min="0" required />
+        <span asp-validation-for="Stock" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" min="0" required />
+        <span asp-validation-for="Price" class="error-message"></span>
+    </div>
+
+    @* Id の入力欄がないのは、ProductStore が自動で番号を付けるためです。 *@
+    <button type="submit">登録する</button>
+    <a asp-action="Index">一覧に戻る</a>
+</form>

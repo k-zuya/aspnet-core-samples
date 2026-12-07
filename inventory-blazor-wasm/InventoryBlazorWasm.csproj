@@ -1,0 +1,20 @@
+<!-- ブラウザの中でC#を動かす「Blazor WebAssembly」用のSDKを指定します -->
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <!-- .NET 8 を使います -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- null（値が無い状態）の扱いミスを、ビルド時に警告してもらう設定です -->
+    <Nullable>enable</Nullable>
+    <!-- System など、よく使う using を自動で追加してもらう設定です -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Blazor WebAssembly 本体です -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.*" />
+    <!-- dotnet run で使う開発用サーバーです。開発時だけ必要なので PrivateAssets="all" を付けます -->
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="8.0.*" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

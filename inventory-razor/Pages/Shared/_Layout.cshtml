@@ -1,0 +1,38 @@
+@* 全画面に共通する外枠。ここを直すと、全画面にまとめて反映される。 *@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    @* 各ページで設定した ViewData["Title"] を表示する。 *@
+    <title>@ViewData["Title"] - 在庫管理</title>
+
+    @* ファイル数を抑えるため、CSS はここに直接書く。 *@
+    <style>
+        body { max-width: 900px; margin: 0 auto; padding: 16px; font-family: sans-serif; }
+        header { margin-bottom: 24px; padding-bottom: 8px; border-bottom: 1px solid #cccccc; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px; border: 1px solid #cccccc; text-align: left; }
+
+        /* 数値は右にそろえると、桁を比べやすい */
+        .number { text-align: right; }
+
+        /* 削除ボタンを「編集」リンクの横に並べる */
+        .delete-form { display: inline; margin-left: 8px; }
+
+        .form-row { margin-bottom: 16px; }
+        .form-row label { display: block; margin-bottom: 4px; }
+        .error { color: #c00000; }
+    </style>
+</head>
+<body>
+    <header>
+        <a asp-page="/Index">在庫管理サンプル</a>
+    </header>
+
+    <main>
+        @* 各ページ（Index.cshtml など）の中身が、この位置に入る。 *@
+        @RenderBody()
+    </main>
+</body>
+</html>

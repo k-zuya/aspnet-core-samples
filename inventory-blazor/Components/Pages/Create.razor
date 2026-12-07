@@ -1,0 +1,74 @@
+@* 商品を登録するページ *@
+@page "/create"
+
+@* 入力や送信を C# で処理するために必要な指定 *@
+@rendermode InteractiveServer
+
+@inject ProductStore ProductStore
+
+@* 別のページへ移動するための部品。Blazor が最初から用意している *@
+@inject NavigationManager NavigationManager
+
+<PageTitle>商品登録 - 在庫管理</PageTitle>
+
+<h2>商品登録</h2>
+
+@* EditForm は、入力チェックの機能が付いたフォーム。
+   Model         … 入力した値を入れる相手
+   OnValidSubmit … 入力に問題がないときだけ呼ばれるメソッド *@
+<EditForm Model="newProduct" OnValidSubmit="SaveProduct">
+
+    @* Product.cs に書いた [Required] や [Range] のチェックを有効にする。
+       これを忘れると、空欄のままでも登録できてしまう *@
+    <DataAnnotationsValidator />
+
+    <div class="form-row">
+        <label for="product-name">商品名</label>
+        @* @bind-Value は、入力欄と変数をつなぐ書き方。
+           入力すると、newProduct.Name の値も自動で変わる *@
+        <InputText id="product-name" @bind-Value="newProduct.Name" />
+        @* この項目のエラー文だけを、入力欄のそばに表示する *@
+        <ValidationMessage For="() => newProduct.Name" />
+    </div>
+
+    <div class="form-row">
+        <label for="product-category">カテゴリ</label>
+        <InputText id="product-category" @bind-Value="newProduct.Category" />
+        <ValidationMessage For="() => newProduct.Category" />
+    </div>
+
+    <div class="form-row">
+        <label for="product-stock">在庫数</label>
+        @* InputNumber は、入力された文字を数値に変換してくれる。
+           ParsingErrorMessage は、空欄などで変換できないときの文章 *@
+        <InputNumber id="product-stock" @bind-Value="newProduct.Stock"
+                     ParsingErrorMessage="在庫数は整数で入力してください。" />
+        <ValidationMessage For="() => newProduct.Stock" />
+    </div>
+
+    <div class="form-row">
+        <label for="product-price">単価（円）</label>
+        <InputNumber id="product-price" @bind-Value="newProduct.Price"
+                     ParsingErrorMessage="単価は整数で入力してください。" />
+        <ValidationMessage For="() => newProduct.Price" />
+    </div>
+
+    <button type="submit">登録</button>
+    <a href="/">一覧に戻る</a>
+</EditForm>
+
+@code {
+    // 入力中の商品。最初は空の商品を用意しておく。
+    // Id は ProductStore が付けるので、ここでは設定しない
+    private readonly Product newProduct = new();
+
+    // 入力チェックに合格したときだけ呼ばれるので、
+    // ここで空欄かどうかを調べ直す必要はない
+    private void SaveProduct()
+    {
+        ProductStore.Add(newProduct);
+
+        // 登録できたことが分かるように、一覧へ移動する
+        NavigationManager.NavigateTo("/");
+    }
+}

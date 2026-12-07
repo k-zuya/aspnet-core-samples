@@ -1,0 +1,17 @@
+@* 全ページに共通する枠です。LayoutComponentBase を継承すると、レイアウトとして使えます。 *@
+@inherits LayoutComponentBase
+
+<header>
+    <strong>在庫管理サンプル（Blazor WebAssembly）</strong>
+    <nav>
+        @* 普通の a タグですが、Blazor がページ全体を再読み込みせずに画面を切り替えます。 *@
+        @* そのため、リンクで移動してもメモリ上のデータは消えません。 *@
+        <a href="">商品一覧</a>
+        <a href="create">商品登録</a>
+    </nav>
+</header>
+
+<main>
+    @* ここに各ページ（Home、Create、Edit）の内容が入ります。 *@
+    @Body
+</main>

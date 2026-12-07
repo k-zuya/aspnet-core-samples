@@ -1,0 +1,62 @@
+@* この画面が受け取るデータの型です。コントローラーの View(allProducts) と対応します。 *@
+@model List<Product>
+
+@{
+    // ViewData は、共通レイアウトに値を渡すための入れ物です。
+    ViewData["Title"] = "商品一覧";
+}
+
+<h1>商品一覧</h1>
+
+@* asp-action に処理名を書くと、URLが自動で作られます。
+   URLを直接書かないので、URL設定を変えてもリンクが切れにくくなります。 *@
+<p><a asp-action="Create">商品を登録する</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>商品名</th>
+            <th>カテゴリ</th>
+            <th>在庫数</th>
+            <th>単価（円）</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        @* 商品の数だけ行を作ります。foreach は JSの for...of と似ています。
+           Model には、コントローラーから渡された商品一覧が入っています。 *@
+        @foreach (Product product in Model)
+        {
+            <tr>
+                @* @ で出力した文字は自動で安全な形に変換されます。
+                   商品名にHTMLタグを入力されても、タグとして実行されません。 *@
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Category</td>
+                <td>@product.Stock</td>
+                <td>@product.Price</td>
+                <td>
+                    @* asp-route-id で、どの商品を編集するかをURLに含めます。 *@
+                    <a asp-action="Edit" asp-route-id="@product.Id">編集</a>
+
+                    @* リンクは GET になるため、削除には POST で送れるフォームを使います。
+                       confirm で「キャンセル」を選ぶと false が返り、送信が中止されます。 *@
+                    <form asp-action="Delete"
+                          asp-route-id="@product.Id"
+                          method="post"
+                          class="delete-form"
+                          onsubmit="return confirm('この商品を削除しますか？');">
+                        <button type="submit">削除</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* 表が空だと不具合に見えるため、0件のときは説明を表示します。 *@
+@if (Model.Count == 0)
+{
+    <p>商品が登録されていません。</p>
+}

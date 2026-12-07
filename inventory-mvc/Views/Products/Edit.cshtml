@@ -1,0 +1,43 @@
+@* コントローラーから、編集する商品1件を受け取ります。 *@
+@model Product
+
+@{
+    ViewData["Title"] = "商品編集";
+}
+
+<h1>商品編集</h1>
+
+@* どの商品を更新するか分かるように、asp-route-id で番号をURLに含めます。 *@
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+    @* 番号を変えると別の商品と区別できなくなるため、表示だけにします。 *@
+    <p>ID：@Model.Id</p>
+
+    @* asp-for が現在の値を入力欄に入れるので、value を書く必要はありません。 *@
+    <div class="form-row">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" required />
+        <span asp-validation-for="Name" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Category"></label>
+        <input asp-for="Category" required />
+        <span asp-validation-for="Category" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Stock"></label>
+        <input asp-for="Stock" min="0" required />
+        <span asp-validation-for="Stock" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" min="0" required />
+        <span asp-validation-for="Price" class="error-message"></span>
+    </div>
+
+    <button type="submit">更新する</button>
+    <a asp-action="Index">一覧に戻る</a>
+</form>

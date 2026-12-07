@@ -1,0 +1,9 @@
+@* URLを見て、表示するページを選ぶ部品。
+   各ページの先頭にある @page "/..." を自動で探してくれるので、
+   ページを増やしてもこのファイルを直す必要はない *@
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        @* DefaultLayout で、全ページ共通の枠を MainLayout に決めている *@
+        <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+    </Found>
+</Router>

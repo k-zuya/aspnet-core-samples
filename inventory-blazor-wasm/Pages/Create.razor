@@ -1,0 +1,61 @@
+@* URLが「/create」のときに、このページを表示します。 *@
+@page "/create"
+@inject ProductStore ProductStore
+@inject NavigationManager NavigationManager
+
+<PageTitle>商品登録</PageTitle>
+
+<h1>商品登録</h1>
+
+@* EditForm は、入力チェック機能が付いた Blazor のフォームです。 *@
+@* OnValidSubmit の処理は、入力内容に問題が無いときだけ呼ばれます。 *@
+<EditForm Model="newProduct" OnValidSubmit="SaveProduct">
+    @* Product.cs に書いた [Required] などのルールで、入力をチェックします。 *@
+    <DataAnnotationsValidator />
+
+    @* bind-Value は、入力欄と変数を連動させる書き方です。 *@
+    @* 入力すると変数が変わるので、JavaScript のように value を取り出す必要がありません。 *@
+    <div class="form-field">
+        <label for="name">商品名</label>
+        <InputText id="name" @bind-Value="newProduct.Name" />
+        <ValidationMessage For="() => newProduct.Name" />
+    </div>
+
+    <div class="form-field">
+        <label for="category">カテゴリ</label>
+        <InputText id="category" @bind-Value="newProduct.Category" />
+        <ValidationMessage For="() => newProduct.Category" />
+    </div>
+
+    @* InputNumber は数値用の入力欄です。 *@
+    @* ParsingErrorMessage は、空欄など数値に変換できないときのメッセージです。 *@
+    <div class="form-field">
+        <label for="stock">在庫数</label>
+        <InputNumber id="stock" @bind-Value="newProduct.Stock" ParsingErrorMessage="在庫数は整数で入力してください。" />
+        <ValidationMessage For="() => newProduct.Stock" />
+    </div>
+
+    <div class="form-field">
+        <label for="price">単価（円）</label>
+        <InputNumber id="price" @bind-Value="newProduct.Price" ParsingErrorMessage="単価は整数で入力してください。" />
+        <ValidationMessage For="() => newProduct.Price" />
+    </div>
+
+    <button type="submit">登録する</button>
+    <a href="">キャンセル</a>
+</EditForm>
+
+@code {
+    // フォームの入力内容を入れておく、空の商品です。
+    private readonly Product newProduct = new();
+
+    // 入力チェックに合格した後で呼ばれます。
+    private void SaveProduct()
+    {
+        // Id は ProductStore が決めるので、ここでは設定しません。
+        ProductStore.Add(newProduct);
+
+        // 登録結果が見えるように、一覧ページへ移動します。空文字はトップページを表します。
+        NavigationManager.NavigateTo("");
+    }
+}

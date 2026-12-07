@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>在庫管理サンプル</title>
+
+    <!-- リンクの基準になる場所です。Blazor のページ移動に必要なので消さないでください -->
+    <base href="/" />
+
+    <!-- アイコンを用意していないため、読み込みエラーが出ないよう空の指定をしています -->
+    <link rel="icon" href="data:," />
+
+    <!-- ファイル数を減らすため、最小限のCSSをここに直接書いています -->
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 24px auto; padding: 0 16px; }
+        header { border-bottom: 1px solid #cccccc; padding-bottom: 12px; }
+        nav { margin-top: 8px; }
+        nav a { margin-right: 12px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
+        .form-field { margin-bottom: 12px; }
+        .form-field label { display: block; }
+
+        /* Blazor が入力エラーの文章に自動で付けるクラスです */
+        .validation-message { color: #c00000; }
+
+        /* 普段は隠しておき、エラーが起きたときだけ Blazor が表示します */
+        #blazor-error-ui { display: none; background: #ffe0e0; padding: 12px; }
+    </style>
+</head>
+<body>
+    <!-- この中にアプリの画面が表示されます。準備ができるまでは「読み込み中」が見えます -->
+    <div id="app">読み込み中です...</div>
+
+    <!-- 予期しないエラーが起きたときに表示される欄です。id は Blazor が決めた名前です -->
+    <div id="blazor-error-ui">
+        エラーが発生しました。
+        <a href="" class="reload">再読み込み</a>
+    </div>
+
+    <!-- Blazor を起動するスクリプトです。ビルド時に自動で用意されるので、自分で作る必要はありません -->
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

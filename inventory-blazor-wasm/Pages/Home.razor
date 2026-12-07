@@ -1,0 +1,90 @@
+@* URLが「/」のときに、このページを表示します。 *@
+@page "/"
+
+@* 必要な部品を DI で受け取ります。書き方は「inject 型名 変数名」です。 *@
+@inject ProductStore ProductStore
+@inject IJSRuntime JavaScriptRuntime
+
+<PageTitle>商品一覧</PageTitle>
+
+<h1>商品一覧</h1>
+
+<p><a href="create">新しい商品を登録する</a></p>
+
+@if (products.Count == 0)
+{
+    <p>商品が登録されていません。</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>商品名</th>
+                <th>カテゴリ</th>
+                <th>在庫数</th>
+                <th>単価</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            @* 商品の数だけ、表の行を繰り返し作ります。 *@
+            @foreach (Product product in products)
+            {
+                @* key を付けると、どの行がどの商品かを Blazor が正しく見分けられます。 *@
+                <tr @key="product.Id">
+                    <td>@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Category</td>
+                    <td>@product.Stock</td>
+                    @* "N0" は、1,200 のように桁区切りを付ける指定です。 *@
+                    <td>@(product.Price.ToString("N0")) 円</td>
+                    <td>
+                        <a href="@($"edit/{product.Id}")">編集</a>
+                        @* 「() =>」で包むのは、表示時ではなくクリック時に実行するためです。 *@
+                        <button type="button" @onclick="() => DeleteProductAsync(product)">削除</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    // 画面に表示する商品の一覧です。
+    private List<Product> products = new();
+
+    // ページが最初に表示されるとき、Blazor が自動で呼び出します。
+    protected override void OnInitialized()
+    {
+        LoadProducts();
+    }
+
+    // ProductStore から最新の一覧を取り直します。
+    private void LoadProducts()
+    {
+        products = ProductStore.GetAll();
+    }
+
+    // 「削除」ボタンを押したときの処理です。
+    private async Task DeleteProductAsync(Product productToDelete)
+    {
+        // 押し間違いで消えないように、JavaScript の confirm() で確認します。
+        // C# から JavaScript を呼ぶときは InvokeAsync を使います。<bool> は戻り値の型です。
+        bool isConfirmed = await JavaScriptRuntime.InvokeAsync<bool>(
+            "confirm",
+            $"「{productToDelete.Name}」を削除しますか？");
+
+        if (!isConfirmed)
+        {
+            return;
+        }
+
+        ProductStore.Delete(productToDelete.Id);
+
+        // 手元の一覧はコピーなので、削除後に取り直します。
+        // この処理が終わると、Blazor が自動で画面を描き直します。
+        LoadProducts();
+    }
+}
